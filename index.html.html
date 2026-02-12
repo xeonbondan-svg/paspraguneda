@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Paspraguneda</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .slide {
+            display: none;
+            padding: 50px;
+            border: 1px solid #ccc;
+            background-color: white;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+        .active {
+            display: block;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .box {
+            border: 1px solid #000;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            background-color: #e9e9e9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1 -->
+    <div id="slide1" class="slide active">
+        <h1>Selamat Datang!</h1>
+        <div class="box">
+            <p>Lanjut bermain?</p>
+            <button onclick="nextSlide(2)">Lanjut</button>
+            <button onclick="refreshPage()">Tidak</button>
+        </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div id="slide2" class="slide">
+        <h1>Selamat Datang di Pramuka Guneda</h1>
+        <button onclick="nextSlide(3)">Lanjut</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div id="slide3" class="slide">
+        <h1>Silakan Berfoto dengan Kelompoknya</h1>
+        <p>Dan kirim melalui link di bawah ini:</p>
+        <p><a href="https://wa.me/6285336766951" target="_blank">Kirim ke WhatsApp</a></p>
+        <button onclick="openWhatsApp()">Laksanakan</button>
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            // Sembunyikan semua slide
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Tampilkan slide yang diminta
+            document.getElementById('slide' + slideNumber).classList.add('active');
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        function openWhatsApp() {
+            window.open('https://wa.me/6285236766951', '_blank');
+        }
+    </script>
+</body>
+</html>
